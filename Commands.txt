@@ -1,0 +1,15 @@
+Ionic
+
+ionic serve --lab
+
+
+
+Git
+
+git checkout -b <branch_name>
+
+git add .
+
+git commit -m "Commit Message"
+
+git push origin <branch_name>

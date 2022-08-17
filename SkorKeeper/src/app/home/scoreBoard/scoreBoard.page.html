@@ -1,0 +1,33 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Score Board
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Score Board</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <table class="table" mat-table #table [dataSource]="dataSource">
+    <ng-container matColumnDef="labels">
+      <th class="table-header-cell" mat-header-cell *matHeaderCellDef> Players </th>
+      <td class="table-cell" mat-cell *matCellDef="let row; let i = index"> Round {{i+1}} </td>
+      <td class="table-footer-cell" mat-footer-cell *matFooterCellDef> Total: </td>
+    </ng-container>
+
+    <ng-container [matColumnDef]="player" *ngFor="let player of players">
+      <th class="table-header-cell" mat-header-cell *matHeaderCellDef> {{player}} </th>
+      <td class="table-cell" mat-cell *matCellDef="let row"> {{row[player]}} </td>
+      <td class="table-footer-cell" mat-footer-cell *matFooterCellDef> {{getTotal(player)}} </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    <tr mat-footer-row *matFooterRowDef="displayedColumns"></tr>
+  </table>
+</ion-content>

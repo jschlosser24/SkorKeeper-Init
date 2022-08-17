@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Blank
+      Menu
     </ion-title>
   </ion-toolbar>
 </ion-header>
@@ -9,12 +9,22 @@
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
+      <ion-title size="large">Menu</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div>
+    <button mat-button color="primary" (click)="goToPage('scoreBoard')">Score Board</button>
+    <mat-accordion>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          Tools
+        </mat-expansion-panel-header>
+          <button mat-button color="primary" (click)="goToPage('flipCoin')">Coin Flip</button>
+          <button mat-button color="primary">Dice</button>
+          <button mat-button color="primary">Timer</button>
+          <button mat-button color="primary">Spinner</button>
+      </mat-expansion-panel>
+    </mat-accordion>
   </div>
 </ion-content>
