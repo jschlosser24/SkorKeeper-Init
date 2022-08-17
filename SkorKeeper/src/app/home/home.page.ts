@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -7,6 +8,17 @@ import { Component } from '@angular/core';
 })
 export class HomePage {
 
-  constructor() {}
+  constructor(private route: Router) {}
+
+  goToPage(page: string) {
+    switch(page) {
+      case 'scoreBoard':
+        this.route.navigate(['/scoreBoard']);
+        break;
+      case 'flipCoin':
+        this.route.navigate(['/flipCoin']);
+        break;
+    }
+  }
 
 }
