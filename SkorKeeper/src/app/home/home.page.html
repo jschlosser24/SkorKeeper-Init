@@ -14,16 +14,16 @@
   </ion-header>
 
   <div>
-    <button mat-button color="primary" (click)="goToPage('scoreBoard')">Score Board</button>
+    <button mat-button color="primary" (click)="goToPage('/scoreBoard')">Score Board</button>
     <mat-accordion>
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           Tools
         </mat-expansion-panel-header>
-          <button mat-button color="primary" (click)="goToPage('flipCoin')">Coin Flip</button>
-          <button mat-button color="primary">Dice</button>
-          <button mat-button color="primary">Timer</button>
-          <button mat-button color="primary">Spinner</button>
+          <button mat-button color="primary" (click)="goToPage('/flipCoin')">Coin Flip</button>
+          <button mat-button color="primary" (click)="goToPage('/dice')">Dice</button>
+          <button mat-button color="primary" (click)="goToPage('/timer')">Timer</button>
+          <button mat-button color="primary" (click)="goToPage('/spinner')">Spinner</button>
       </mat-expansion-panel>
     </mat-accordion>
   </div>

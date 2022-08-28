@@ -11,14 +11,7 @@ export class HomePage {
   constructor(private route: Router) {}
 
   goToPage(page: string) {
-    switch(page) {
-      case 'scoreBoard':
-        this.route.navigate(['/scoreBoard']);
-        break;
-      case 'flipCoin':
-        this.route.navigate(['/flipCoin']);
-        break;
-    }
+    this.route.navigate([page]);
   }
 
 }

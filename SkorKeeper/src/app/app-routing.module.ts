@@ -3,6 +3,7 @@ import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 import { FlipCoinPage } from './home/flipCoin/flipCoin.page';
 import { HomePage } from './home/home.page';
 import { ScoreBoardPage } from './home/scoreBoard/scoreBoard.page';
+import { SpinnerPage } from './home/spinner/spinner.page';
 
 const routes: Routes = [
   {
@@ -19,6 +20,11 @@ const routes: Routes = [
     path: 'flipCoin',
     component: FlipCoinPage,
     loadChildren: () => import('./home/flipCoin/flipCoin.module').then( m => m.FlipCoinPageModule)
+  },
+  {
+    path: 'spinner',
+    component: SpinnerPage,
+    loadChildren: () => import('./home/spinner/spinner.module').then( m => m.SpinnerPageModule)
   },
   {
     path: '',

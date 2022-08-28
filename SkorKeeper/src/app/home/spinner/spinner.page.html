@@ -1,0 +1,20 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Spinner
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Spinner</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+
+  <textarea matInput [(ngModel)]="playersTextArea" placeholder="Players (separated by return)"></textarea>
+  <button mat-button color="primary" (click)="spin()">Spin</button>
+  <p *ngIf="result">Result is: {{result}}</p>
+</ion-content>

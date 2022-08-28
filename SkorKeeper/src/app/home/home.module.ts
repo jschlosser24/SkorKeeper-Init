@@ -16,7 +16,7 @@ import { HomePageRoutingModule } from './home-routing.module';
     IonicModule,
     HomePageRoutingModule,
     MatButtonModule,
-    MatExpansionModule,
+    MatExpansionModule
   ],
   declarations: [HomePage]
 })
