@@ -6,10 +6,17 @@ ionic serve --lab
 
 Git
 
+Create new branch
 git checkout -b <branch_name>
 
+Go to branch
+git checkout <branch_name></branch_name>
+
+Add files to git
 git add .
 
+Commit files to git branch
 git commit -m "Commit Message"
 
+Push files to git branch
 git push origin <branch_name>
