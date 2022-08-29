@@ -6,11 +6,17 @@ ionic serve --lab
 
 Git
 
+Go back to main
+git checkout main
+
+Pull latest
+git pull
+
 Create new branch
 git checkout -b <branch_name>
 
 Go to branch
-git checkout <branch_name></branch_name>
+git checkout <branch_name>
 
 Add files to git
 git add .

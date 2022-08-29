@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-score-board',
-  templateUrl: 'Spinner.page.html',
-  styleUrls: ['Spinner.page.scss'],
+  selector: 'app-spinner',
+  templateUrl: 'spinner.page.html',
+  styleUrls: ['spinner.page.scss'],
 })
 export class SpinnerPage implements OnInit {
 
