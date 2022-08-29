@@ -4,6 +4,7 @@ import { FlipCoinPage } from './home/flipCoin/flipCoin.page';
 import { HomePage } from './home/home.page';
 import { ScoreBoardPage } from './home/scoreBoard/scoreBoard.page';
 import { SpinnerPage } from './home/spinner/spinner.page';
+import { TimerPage } from './home/timer/timer.page';
 
 const routes: Routes = [
   {
@@ -25,6 +26,11 @@ const routes: Routes = [
     path: 'spinner',
     component: SpinnerPage,
     loadChildren: () => import('./home/spinner/spinner.module').then( m => m.SpinnerPageModule)
+  },
+  {
+    path: 'timer',
+    component: TimerPage,
+    loadChildren: () => import('./home/timer/timer.module').then( m => m.TimerPageModule)
   },
   {
     path: '',
