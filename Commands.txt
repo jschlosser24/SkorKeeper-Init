@@ -1,8 +1,16 @@
 Ionic
 
+Start on browser
 ionic serve --lab
 
+Start on phone (Phone needs to be plugged in with usb debugging and developer mode on)
+ionic cordova run android --device
 
+To run for production
+ionic cordova run android --prod --release
+
+To build for production
+ionic cordova build android --prod --release
 
 Git
 

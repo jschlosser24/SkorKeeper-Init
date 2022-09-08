@@ -14,7 +14,7 @@
   </ion-header>
 
   <div>Enter time in seconds:</div>
-  <input matInput [value]="setTime" [ngModel]="setTime" (ngModelChange)="updateMaxTime($event)">
+  <input matInput [ngModel]="setTime" (ngModelChange)="updateMaxTime($event)">
   <div>{{time}} seconds left</div>
   <button mat-button color="primary" (click)="start()" [disabled]="started">Start</button>
   <button mat-button color="secondary" (click)="stop()" [disabled]="!started">Stop</button>
