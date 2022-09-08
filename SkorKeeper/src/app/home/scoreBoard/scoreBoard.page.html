@@ -21,7 +21,7 @@
     </ng-container>
 
     <ng-container [matColumnDef]="player" *ngFor="let player of players">
-      <th class="table-header-cell" mat-header-cell *matHeaderCellDef> {{player}} </th>
+      <th class="table-header-cell" mat-header-cell *matHeaderCellDef (click)="editPlayerName(player)"> {{player}} </th>
       <td class="table-cell" mat-cell *matCellDef="let row"> {{row[player]}} </td>
       <td class="table-footer-cell" mat-footer-cell *matFooterCellDef> {{getTotal(player)}} </td>
     </ng-container>
@@ -30,4 +30,8 @@
     <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
     <tr mat-footer-row *matFooterRowDef="displayedColumns"></tr>
   </table>
+
+  <button mat-button color="primary" (click)="addPlayer()">
+    Add Player <mat-icon>add_circle</mat-icon>
+  </button>
 </ion-content>

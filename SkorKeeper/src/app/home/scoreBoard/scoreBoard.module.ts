@@ -7,6 +7,10 @@ import { ScoreBoardPage } from './scoreBoard.page';
 import { ScoreBoardPageRoutingModule } from './scoreBoard-routing.module';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatDialogModule } from '@angular/material/dialog';
+import { AddPlayerDialogPageModule } from './addPlayerDialog/addPlayerDialog.module';
+import { EditPlayerDialogPageModule } from './editPlayerDialog/editPlayerDialog.module';
 
 
 @NgModule({
@@ -15,8 +19,12 @@ import { MatButtonModule } from '@angular/material/button';
     FormsModule,
     IonicModule,
     ScoreBoardPageRoutingModule,
+    MatDialogModule,
     MatTableModule,
-    MatButtonModule
+    MatButtonModule,
+    MatIconModule,
+    AddPlayerDialogPageModule,
+    EditPlayerDialogPageModule
   ],
   declarations: [ScoreBoardPage]
 })
