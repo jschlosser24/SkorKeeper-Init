@@ -6,6 +6,8 @@ export interface PlayerData {
   playerName: string;
   players: string[];
   scores: number[];
+  rounds: number;
+  edit: boolean;
 }
 
 @Component({
@@ -16,18 +18,30 @@ export interface PlayerData {
 export class EditPlayerDialogPage implements OnInit {
 
   playerName: string;
-  players: string[];
-  scores: number[];
+  roundScores: {score: number}[] = [];
+  edit: boolean;
 
   constructor(public dialogRef: MatDialogRef<EditPlayerDialogPage>,
     @Inject(MAT_DIALOG_DATA) public data: PlayerData,
     public toastController: ToastController) {
       this.playerName = data.playerName;
-      this.players = data.players;
-      this.scores = data.scores;
+      this.edit = data.edit;
   }
 
   ngOnInit(): void {
+    if (!this.data.scores) {
+      let i = 0;
+      while (i < this.data.rounds) {
+        this.roundScores.push({score: 0});
+        i++;
+      }
+    } else {
+      let i = 0;
+      while (i < this.data.rounds) {
+        this.roundScores.push({score: this.data.scores[i]});
+        i++;
+      }
+    }
   }
 
   async presentToast() {
@@ -38,6 +52,17 @@ export class EditPlayerDialogPage implements OnInit {
     toast.present();
   }
 
+  addPlayer = () => {
+    if (this.data.players.includes(this.playerName.toLowerCase())) {
+      this.presentToast();
+    } else {
+      this.dialogRef.close({
+        playerName: this.playerName.toLowerCase(),
+        roundScores: this.roundScores
+      });
+    }
+  };
+
   editPlayer = () => {
     if (this.data.players.includes(this.playerName) && this.playerName !== this.data.playerName) {
       this.presentToast();
@@ -45,7 +70,7 @@ export class EditPlayerDialogPage implements OnInit {
       this.dialogRef.close({
         oldPlayerName: this.data.playerName,
         playerName: this.playerName,
-        scores: this.scores
+        roundScores: this.roundScores
       });
     }
   };
@@ -54,7 +79,7 @@ export class EditPlayerDialogPage implements OnInit {
     this.dialogRef.close({
       deletePlayer: true,
       playerName: this.data.playerName,
-      scores: this.data.scores
+      roundScores: this.data.scores
     });
   };
 

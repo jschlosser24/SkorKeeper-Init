@@ -14,7 +14,10 @@
   </ion-header>
 
 
-  <textarea matInput [(ngModel)]="playersTextArea" placeholder="Players (separated by return)"></textarea>
+  <mat-form-field appearance="outline">
+    <mat-label>Players (separated by enter)</mat-label>
+    <textarea matInput [(ngModel)]="playersTextArea" placeholder="Players (separated by enter)"></textarea>
+  </mat-form-field>
   <button mat-button color="primary" (click)="spin()">Spin</button>
   <p *ngIf="result">Result is: {{result}}</p>
 </ion-content>

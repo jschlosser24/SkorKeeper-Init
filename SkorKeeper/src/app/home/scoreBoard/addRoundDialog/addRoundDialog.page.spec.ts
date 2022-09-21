@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 
-import { AddPlayerDialogPage } from './addPlayerDialog.page';
+import { AddRoundDialogPage } from './addRoundDialog.page';
 
-describe('AddPlayerDialogPage', () => {
-  let component: AddPlayerDialogPage;
-  let fixture: ComponentFixture<AddPlayerDialogPage>;
+describe('AddRoundDialogPage', () => {
+  let component: AddRoundDialogPage;
+  let fixture: ComponentFixture<AddRoundDialogPage>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ AddPlayerDialogPage ],
+      declarations: [ AddRoundDialogPage ],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AddPlayerDialogPage);
+    fixture = TestBed.createComponent(AddRoundDialogPage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

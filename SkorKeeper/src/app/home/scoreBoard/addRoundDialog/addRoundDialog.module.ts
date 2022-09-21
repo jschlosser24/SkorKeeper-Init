@@ -2,9 +2,9 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
-import { AddPlayerDialogPage } from './addPlayerDialog.page';
+import { AddRoundDialogPage } from './addRoundDialog.page';
 
-import { AddPlayerDialogPageRoutingModule } from './addPlayerDialog-routing.module';
+import { AddRoundDialogPageRoutingModule } from './addRoundDialog-routing.module';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
@@ -16,12 +16,12 @@ import { MatIconModule } from '@angular/material/icon';
     CommonModule,
     FormsModule,
     IonicModule,
-    AddPlayerDialogPageRoutingModule,
+    AddRoundDialogPageRoutingModule,
     MatDialogModule,
     MatInputModule,
     MatButtonModule,
     MatIconModule
   ],
-  declarations: [AddPlayerDialogPage]
+  declarations: [AddRoundDialogPage]
 })
-export class AddPlayerDialogPageModule {}
+export class AddRoundDialogPageModule {}

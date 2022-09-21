@@ -9,8 +9,8 @@ import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialogModule } from '@angular/material/dialog';
-import { AddPlayerDialogPageModule } from './addPlayerDialog/addPlayerDialog.module';
 import { EditPlayerDialogPageModule } from './editPlayerDialog/editPlayerDialog.module';
+import { AddRoundDialogPageModule } from './addRoundDialog/addRoundDialog.module';
 
 
 @NgModule({
@@ -23,8 +23,8 @@ import { EditPlayerDialogPageModule } from './editPlayerDialog/editPlayerDialog.
     MatTableModule,
     MatButtonModule,
     MatIconModule,
-    AddPlayerDialogPageModule,
-    EditPlayerDialogPageModule
+    EditPlayerDialogPageModule,
+    AddRoundDialogPageModule
   ],
   declarations: [ScoreBoardPage]
 })

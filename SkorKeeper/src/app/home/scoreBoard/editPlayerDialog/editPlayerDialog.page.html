@@ -1,15 +1,20 @@
 <h1 mat-dialog-title>
-  Edit Player
+  {{edit ? "Edit" : "Add"}} Player
 </h1>
 <div mat-dialog-content>
-  <p>Edit Player Data</p>
-  <input matInput [(ngModel)]="playerName" placeholder="Player Name">
-  <div *ngIf="scores.length > 0">
-    <input matInput *ngFor="let score in scores; let i = index" [ngModel]="scores[i]">
-  </div>
+  <p>{{edit ? "Edit" : "Add"}} Player Data</p>
+  <mat-form-field appearance="outline">
+    <mat-label>Player Name</mat-label>
+    <input matInput [(ngModel)]="playerName" placeholder="Player Name">
+  </mat-form-field>
+  <mat-form-field appearance="outline" *ngFor="let roundScore of roundScores; let i = index">
+    <mat-label>Round {{i+1}}</mat-label>
+    <input matInput type="number" [(ngModel)]="roundScore.score">
+  </mat-form-field>
 </div>
 <div mat-dialog-actions>
-  <button mat-button color="primary" (click)="editPlayer()">Submit</button>
-  <button mat-button color="accent" (click)="deletePlayer()">Delete</button>
+  <button *ngIf="edit === false" mat-button color="primary" (click)="addPlayer()">Add Player</button>
+  <button *ngIf="edit === true" mat-button color="primary" (click)="editPlayer()">Submit</button>
+  <button *ngIf="edit === true" mat-button color="accent" (click)="deletePlayer()">Delete</button>
   <button mat-button color="secondary" (click)="close()">Cancel</button>
 </div>
