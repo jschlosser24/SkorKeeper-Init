@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { AddPlayerDialogPage } from './addPlayerDialog.page';
+import { AddRoundDialogPage } from './addRoundDialog.page';
 
 const routes: Routes = [
   {
     path: '',
-    component: AddPlayerDialogPage,
+    component: AddRoundDialogPage,
   }
 ];
 
@@ -13,4 +13,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class AddPlayerDialogPageRoutingModule {}
+export class AddRoundDialogPageRoutingModule {}

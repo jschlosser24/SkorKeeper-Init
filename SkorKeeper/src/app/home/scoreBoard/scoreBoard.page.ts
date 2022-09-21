@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { AddPlayerDialogPage } from './addPlayerDialog/addPlayerDialog.page';
 import { MatDialog } from '@angular/material/dialog';
 import { EditPlayerDialogPage } from './editPlayerDialog/editPlayerDialog.page';
+import { AddRoundDialogPage } from './addRoundDialog/addRoundDialog.page';
+import { Round } from './round';
 
 @Component({
   selector: 'app-score-board',
@@ -13,7 +14,7 @@ export class ScoreBoardPage implements OnInit {
 
   displayedColumns: string[] = [];
   players: string[] = [];
-  dataSource: MatTableDataSource<any> = new MatTableDataSource<any>();
+  dataSource: MatTableDataSource<Round> = new MatTableDataSource<Round>();
 
   constructor(public dialog: MatDialog) {
     this.displayedColumns = ['labels'];
@@ -32,7 +33,7 @@ export class ScoreBoardPage implements OnInit {
     if (player === 'players') {
       return 'Total';
     }
-    return this.dataSource.data.map(p => p[player]).reduce((acc, value) => acc + value, 0);
+    return this.dataSource.data.map(p => p[player]).reduce((acc, value) => Number(acc) + Number(value), 0);
   };
 
   getPlayerScores = (player: string): number[] => {
@@ -42,24 +43,24 @@ export class ScoreBoardPage implements OnInit {
   };
 
   addPlayer = () => {
-    const dialogRef = this.dialog.open(AddPlayerDialogPage, {
+    const dialogRef = this.dialog.open(EditPlayerDialogPage, {
       width: '90%',
       height: 'auto',
       data: {
         players: this.players,
-        rounds: this.dataSource.data.length
+        rounds: this.dataSource.data.length,
+        edit: false
       },
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      console.log('Add player was closed');
       if (result) {
         this.players.push(result.playerName);
         this.displayedColumns.push(result.playerName);
         let i = 0;
-        if (result.scores) {
-          for (const score of result.scores) {
-            this.dataSource.data[i][result.playerName] = score;
+        if (result.roundScores) {
+          for (const roundScore of result.roundScores) {
+            this.dataSource.data[i][result.playerName] = roundScore.score;
             i++;
           }
         }
@@ -67,7 +68,7 @@ export class ScoreBoardPage implements OnInit {
     });
   };
 
-  editPlayerName = (player: string) => {
+  editPlayer = (player: string) => {
     const playerScores: number[] = this.getPlayerScores(player);
     const dialogRef = this.dialog.open(EditPlayerDialogPage, {
       width: '90%',
@@ -75,19 +76,20 @@ export class ScoreBoardPage implements OnInit {
       data: {
         playerName: player,
         players: this.players,
-        scores: playerScores
+        scores: playerScores,
+        rounds: this.dataSource.data.length,
+        edit: true
       },
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      console.log('Edit player was closed');
       if (result) {
         if (result.deletePlayer) {
           this.players.splice(this.players.indexOf(result.playerName), 1);
           this.displayedColumns.splice(this.displayedColumns.indexOf(result.playerName), 1);
           let i = 0;
-          if (result.scores) {
-            for (const score of result.scores) {
+          if (result.roundScores) {
+            for (const roundScore of result.roundScores) {
               delete this.dataSource.data[i][result.playerName];
               i++;
             }
@@ -98,10 +100,10 @@ export class ScoreBoardPage implements OnInit {
           this.players[oldPlayerIndex] = result.playerName;
           this.displayedColumns[oldPlayerIndexColumn] = result.playerName;
           let i = 0;
-          if (result.scores) {
-            for (const score of result.scores) {
+          if (result.roundScores) {
+            for (const roundScore of result.roundScores) {
               delete this.dataSource.data[i][result.playerName];
-              this.dataSource.data[i][result.playerName] = score;
+              this.dataSource.data[i][result.playerName] = roundScore.score;
               i++;
             }
           }
@@ -110,5 +112,23 @@ export class ScoreBoardPage implements OnInit {
     });
   };
 
+  addRound = () => {
+    const dialogRef = this.dialog.open(AddRoundDialogPage, {
+      width: '90%',
+      height: 'auto',
+      data: {
+        players: this.players
+      },
+    });
 
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        if (result.round) {
+          const data = this.dataSource.data;
+          data.push(result.round);
+          this.dataSource.data = data;
+        }
+      }
+    });
+  };
 }
