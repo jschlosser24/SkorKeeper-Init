@@ -64,6 +64,9 @@ export class ScoreBoardPage implements OnInit {
             i++;
           }
         }
+        if (result.addAnother) {
+          this.addPlayer();
+        }
       }
     });
   };

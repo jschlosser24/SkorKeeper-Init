@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { ToastController } from '@ionic/angular';
+import { CommonService } from '../../utils/common.service';
 
 export interface PlayerData {
   playerName: string;
@@ -23,7 +23,7 @@ export class EditPlayerDialogPage implements OnInit {
 
   constructor(public dialogRef: MatDialogRef<EditPlayerDialogPage>,
     @Inject(MAT_DIALOG_DATA) public data: PlayerData,
-    public toastController: ToastController) {
+    public commonService: CommonService) {
       this.playerName = data.playerName;
       this.edit = data.edit;
   }
@@ -44,28 +44,21 @@ export class EditPlayerDialogPage implements OnInit {
     }
   }
 
-  async presentToast() {
-    const toast = await this.toastController.create({
-      message: 'Player \'' + this.playerName + '\' Already Exists! Please enter a different name.',
-      duration: 2000
-    });
-    toast.present();
-  }
-
-  addPlayer = () => {
+  addPlayer = (multiple: boolean) => {
     if (this.data.players.includes(this.playerName.toLowerCase())) {
-      this.presentToast();
+      this.commonService.presentToast('Player \'' + this.playerName + '\' Already Exists! Please enter a different name.');
     } else {
       this.dialogRef.close({
         playerName: this.playerName.toLowerCase(),
-        roundScores: this.roundScores
+        roundScores: this.roundScores,
+        addAnother: multiple
       });
     }
   };
 
   editPlayer = () => {
     if (this.data.players.includes(this.playerName) && this.playerName !== this.data.playerName) {
-      this.presentToast();
+      this.commonService.presentToast('Player \'' + this.playerName + '\' Already Exists! Please enter a different name.');
     } else {
       this.dialogRef.close({
         oldPlayerName: this.data.playerName,
