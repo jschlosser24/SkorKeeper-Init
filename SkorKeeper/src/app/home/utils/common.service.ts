@@ -1,0 +1,18 @@
+import { Injectable } from '@angular/core';
+import { ToastController } from '@ionic/angular';
+
+@Injectable({ providedIn: 'root' })
+export class CommonService {
+
+  constructor(public toastController: ToastController) {
+
+  }
+
+  async presentToast(toastMessage: string, toastDuration: number = 2000) {
+    const toast = await this.toastController.create({
+      message: toastMessage,
+      duration: toastDuration
+    });
+    toast.present();
+  }
+}

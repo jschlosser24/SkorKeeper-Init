@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ToastController } from '@ionic/angular';
+import { CommonService } from '../utils/common.service';
 
 
 @Component({
@@ -14,20 +14,12 @@ export class TimerPage implements OnInit {
   interval: any;
   started: boolean;
 
-  constructor(public toastController: ToastController) {}
+  constructor(public commonService: CommonService) {}
 
   ngOnInit(): void {
     this.setTime = 60;
     this.time = 60;
     this.started = false;
-  }
-
-  async presentToast() {
-    const toast = await this.toastController.create({
-      message: 'Time is up!',
-      duration: 2000
-    });
-    toast.present();
   }
 
   updateMaxTime = (updatedValue: number) => {
@@ -42,7 +34,7 @@ export class TimerPage implements OnInit {
         if(this.time > 0) {
           this.time--;
         } else {
-          this.presentToast();
+          this.commonService.presentToast('Time is up!');
           this.stop();
           this.time = this.setTime;
         }

@@ -7,6 +7,7 @@ import { TimerPage } from './timer.page';
 import { TimerPageRoutingModule } from './timer-routing.module';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
+import { CommonService } from '../utils/common.service';
 
 
 @NgModule({
@@ -18,6 +19,7 @@ import { MatInputModule } from '@angular/material/input';
     MatButtonModule,
     MatInputModule
   ],
-  declarations: [TimerPage]
+  declarations: [TimerPage],
+  providers: [CommonService]
 })
 export class TimerPageModule {}

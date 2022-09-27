@@ -6,31 +6,29 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Score Board</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="wrapper">
+  <div class="table-container">
+    <table class="table" mat-table #table [dataSource]="dataSource">
+      <ng-container matColumnDef="labels" sticky>
+        <th class="table-header-cell" mat-header-cell *matHeaderCellDef> Players </th>
+        <td class="table-cell" mat-cell *matCellDef="let row; let i = index"> Round {{i+1}} </td>
+        <td class="table-footer-cell" mat-footer-cell *matFooterCellDef> Total: </td>
+      </ng-container>
 
-  <table class="table" mat-table #table [dataSource]="dataSource">
-    <ng-container matColumnDef="labels">
-      <th class="table-header-cell" mat-header-cell *matHeaderCellDef> Players </th>
-      <td class="table-cell" mat-cell *matCellDef="let row; let i = index"> Round {{i+1}} </td>
-      <td class="table-footer-cell" mat-footer-cell *matFooterCellDef> Total: </td>
-    </ng-container>
+      <ng-container *ngFor="let player of players" [matColumnDef]="player">
+        <th class="table-header-cell" mat-header-cell *matHeaderCellDef (click)="editPlayer(player)"> {{player}} </th>
+        <td class="table-cell" mat-cell *matCellDef="let row" (click)="editPlayer(player)"> {{row[player]}} </td>
+        <td class="table-footer-cell" mat-footer-cell *matFooterCellDef> {{getTotal(player)}} </td>
+      </ng-container>
 
-    <ng-container *ngFor="let player of players" [matColumnDef]="player">
-      <th class="table-header-cell" mat-header-cell *matHeaderCellDef (click)="editPlayer(player)"> {{player}} </th>
-      <td class="table-cell" mat-cell *matCellDef="let row" (click)="editPlayer(player)"> {{row[player]}} </td>
-      <td class="table-footer-cell" mat-footer-cell *matFooterCellDef> {{getTotal(player)}} </td>
-    </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      <tr mat-footer-row *matFooterRowDef="displayedColumns; sticky: true"></tr>
+    </table>
+  </div>
 
-    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-    <tr mat-footer-row *matFooterRowDef="displayedColumns"></tr>
-  </table>
-
-  <button mat-button color="primary" (click)="addPlayer()">Add Player</button>
-  <button mat-button color="primary" (click)="addRound()">Add New Round</button>
+  <div class="button-container">
+    <button class="add-player-button" mat-button color="primary" (click)="addPlayer()">Add Player</button>
+    <button class="add-round-button" *ngIf="players.length > 0" mat-button color="primary" (click)="addRound()">Add New Round</button>
+  </div>
 </ion-content>

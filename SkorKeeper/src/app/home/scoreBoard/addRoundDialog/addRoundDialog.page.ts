@@ -20,6 +20,9 @@ export class AddRoundDialogPage implements OnInit {
   }
 
   ngOnInit(): void {
+    for (const player of this.data.players) {
+      this.round[player] = 0;
+    }
   }
 
   addRound = () => {
