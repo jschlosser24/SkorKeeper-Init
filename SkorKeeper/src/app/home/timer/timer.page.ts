@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
 import { CommonService } from '../utils/common.service';
 
 
@@ -15,8 +14,7 @@ export class TimerPage implements OnInit {
   interval: any;
   started: boolean;
 
-  constructor(public commonService: CommonService,
-    private route: Router) {}
+  constructor(public commonService: CommonService) {}
 
   ngOnInit(): void {
     this.setTime = 60;
@@ -52,9 +50,5 @@ export class TimerPage implements OnInit {
   reset = () => {
     this.stop();
     this.time = this.setTime;
-  };
-
-  back = () => {
-    this.route.navigate(['/home']);
   };
 }

@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-flip-coin',
@@ -10,7 +9,7 @@ export class FlipCoinPage implements OnInit {
 
   result: string;
 
-  constructor(private route: Router) {}
+  constructor() {}
 
   ngOnInit(): void {
 
@@ -24,8 +23,4 @@ export class FlipCoinPage implements OnInit {
       this.result = 'Tails';
     }
   }
-
-  back = () => {
-    this.route.navigate(['/home']);
-  };
 }
