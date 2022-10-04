@@ -1,10 +1,12 @@
 import { Injectable } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { ToastController } from '@ionic/angular';
 
 @Injectable({ providedIn: 'root' })
 export class CommonService {
 
-  constructor(public toastController: ToastController) {
+  constructor(public toastController: ToastController,
+    public dialog: MatDialog) {
 
   }
 

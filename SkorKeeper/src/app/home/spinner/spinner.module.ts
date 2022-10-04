@@ -7,6 +7,7 @@ import { SpinnerPage } from './spinner.page';
 import { SpinnerPageRoutingModule } from './spinner-routing.module';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
+import { MatIconModule } from '@angular/material/icon';
 
 
 @NgModule({
@@ -16,7 +17,8 @@ import { MatInputModule } from '@angular/material/input';
     IonicModule,
     SpinnerPageRoutingModule,
     MatButtonModule,
-    MatInputModule
+    MatInputModule,
+    MatIconModule
   ],
   declarations: [SpinnerPage]
 })

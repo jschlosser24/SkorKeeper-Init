@@ -1,5 +1,8 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button default-href="/home"></ion-back-button>
+    </ion-buttons>
     <ion-title>
       Score Board
     </ion-title>
@@ -7,7 +10,7 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" class="wrapper">
-  <div class="table-container">
+  <div class="table-container" *ngIf="players.length > 0">
     <table class="table" mat-table #table [dataSource]="dataSource">
       <ng-container matColumnDef="labels" sticky>
         <th class="table-header-cell" mat-header-cell *matHeaderCellDef> Players </th>
@@ -28,7 +31,8 @@
   </div>
 
   <div class="button-container">
-    <button class="add-player-button" mat-button color="primary" (click)="addPlayer()">Add Player</button>
-    <button class="add-round-button" *ngIf="players.length > 0" mat-button color="primary" (click)="addRound()">Add New Round</button>
+    <button class="bottom-button" mat-button color="primary" (click)="addPlayer()">New Player</button>
+    <button class="bottom-button" *ngIf="players.length > 0" mat-button color="secondary" (click)="addRound()">New Round</button>
+    <button class="bottom-button" *ngIf="players.length > 0" mat-button color="accent" (click)="newGame()">New Game</button>
   </div>
 </ion-content>

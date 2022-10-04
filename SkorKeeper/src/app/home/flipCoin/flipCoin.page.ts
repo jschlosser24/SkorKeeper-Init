@@ -23,5 +23,4 @@ export class FlipCoinPage implements OnInit {
       this.result = 'Tails';
     }
   }
-
 }

@@ -1,5 +1,8 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button default-href="/home"></ion-back-button>
+    </ion-buttons>
     <ion-title>
       Timer
     </ion-title>
@@ -7,12 +10,6 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Timer</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
   <div>Enter time in seconds:</div>
   <mat-form-field appearance="outline">
     <mat-label>Time (in seconds)</mat-label>
@@ -22,5 +19,4 @@
   <button mat-button color="primary" (click)="start()" [disabled]="started">Start</button>
   <button mat-button color="secondary" (click)="stop()" [disabled]="!started">Stop</button>
   <button mat-button color="accent" (click)="reset()">Reset</button>
-
 </ion-content>

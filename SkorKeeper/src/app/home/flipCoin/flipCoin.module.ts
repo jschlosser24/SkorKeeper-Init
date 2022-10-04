@@ -6,6 +6,7 @@ import { FlipCoinPage } from './flipCoin.page';
 
 import { FlipCoinPageRoutingModule } from './flipCoin-routing.module';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
 
 @NgModule({
@@ -14,7 +15,8 @@ import { MatButtonModule } from '@angular/material/button';
     FormsModule,
     IonicModule,
     FlipCoinPageRoutingModule,
-    MatButtonModule
+    MatButtonModule,
+    MatIconModule
   ],
   declarations: [FlipCoinPage]
 })

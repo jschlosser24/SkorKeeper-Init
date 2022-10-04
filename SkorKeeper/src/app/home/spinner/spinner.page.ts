@@ -21,5 +21,4 @@ export class SpinnerPage implements OnInit {
     const value = Math.floor(Math.random() * this.players.length);
     this.result = this.players[value];
   };
-
 }

@@ -24,3 +24,24 @@
 @import "~@ionic/angular/css/text-alignment.css";
 @import "~@ionic/angular/css/text-transformation.css";
 @import "~@ionic/angular/css/flex-utils.css";
+
+.bottom-button-container {
+  flex: 10%;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+}
+
+.bottom-button {
+  flex: auto;
+}
+
+.dialog-title {
+  text-align: center;
+}
+
+.dialog-buttons {
+  align-content: center;
+  justify-content: space-evenly;
+}

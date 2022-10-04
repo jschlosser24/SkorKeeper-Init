@@ -51,5 +51,4 @@ export class TimerPage implements OnInit {
     this.stop();
     this.time = this.setTime;
   };
-
 }
