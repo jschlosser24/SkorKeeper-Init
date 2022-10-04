@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-spinner',
@@ -11,7 +12,7 @@ export class SpinnerPage implements OnInit {
   players: string[] = [];
   result: string;
 
-  constructor() {}
+  constructor(private route: Router) {}
 
   ngOnInit(): void {
   }
@@ -22,4 +23,7 @@ export class SpinnerPage implements OnInit {
     this.result = this.players[value];
   };
 
+  back = () => {
+    this.route.navigate(['/home']);
+  };
 }

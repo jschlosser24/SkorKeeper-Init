@@ -1,19 +1,17 @@
-<h1 mat-dialog-title>
+<h1 mat-dialog-title class="dialog-title">
   Add Round
 </h1>
 <div mat-dialog-content>
   <p>New Round Data</p>
-  <div *ngIf="data.players.length >  0">
-    <div *ngFor="let player of data.players">
-      <span class="playerName">{{player}}:</span>
-      <br>
-      <mat-form-field appearance="outline">
-        <input matInput type="number" [(ngModel)]="round[player]">
-      </mat-form-field>
-    </div>
+  <div *ngFor="let player of data.players">
+    <mat-form-field appearance="outline">
+      <mat-label>{{player}}:</mat-label>
+      <input matInput type="number" [(ngModel)]="round[player]" 
+      onfocus="this.select()">
+    </mat-form-field>
   </div>
 </div>
-<div mat-dialog-actions>
+<div mat-dialog-actions class="dialog-buttons">
   <button mat-button color="primary" (click)="addRound()">Add Round</button>
   <button mat-button color="secondary" (click)="close()">Cancel</button>
 </div>

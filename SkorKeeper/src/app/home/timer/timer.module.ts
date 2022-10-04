@@ -8,6 +8,7 @@ import { TimerPageRoutingModule } from './timer-routing.module';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { CommonService } from '../utils/common.service';
+import { MatIconModule } from '@angular/material/icon';
 
 
 @NgModule({
@@ -17,7 +18,8 @@ import { CommonService } from '../utils/common.service';
     IonicModule,
     TimerPageRoutingModule,
     MatButtonModule,
-    MatInputModule
+    MatInputModule,
+    MatIconModule
   ],
   declarations: [TimerPage],
   providers: [CommonService]

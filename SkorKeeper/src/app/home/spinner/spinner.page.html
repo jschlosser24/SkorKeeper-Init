@@ -1,5 +1,8 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button default-href="/home"></ion-back-button>
+    </ion-buttons>
     <ion-title>
       Spinner
     </ion-title>
@@ -7,13 +10,6 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Spinner</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-
   <mat-form-field appearance="outline">
     <mat-label>Players (separated by enter)</mat-label>
     <textarea matInput [(ngModel)]="playersTextArea" placeholder="Players (separated by enter)"></textarea>

@@ -11,6 +11,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDialogModule } from '@angular/material/dialog';
 import { EditPlayerDialogPageModule } from './editPlayerDialog/editPlayerDialog.module';
 import { AddRoundDialogPageModule } from './addRoundDialog/addRoundDialog.module';
+import { ConfirmDialogPageModule } from 'src/app/commonPages/confirmDialog/confirmDialog.module';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 
 @NgModule({
@@ -23,8 +26,11 @@ import { AddRoundDialogPageModule } from './addRoundDialog/addRoundDialog.module
     MatTableModule,
     MatButtonModule,
     MatIconModule,
+    MatFormFieldModule,
+    MatInputModule,
     EditPlayerDialogPageModule,
-    AddRoundDialogPageModule
+    AddRoundDialogPageModule,
+    ConfirmDialogPageModule
   ],
   declarations: [ScoreBoardPage]
 })
