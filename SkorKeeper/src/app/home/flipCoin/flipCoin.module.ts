@@ -7,6 +7,7 @@ import { FlipCoinPage } from './flipCoin.page';
 import { FlipCoinPageRoutingModule } from './flipCoin-routing.module';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 
 @NgModule({
@@ -16,7 +17,8 @@ import { MatIconModule } from '@angular/material/icon';
     IonicModule,
     FlipCoinPageRoutingModule,
     MatButtonModule,
-    MatIconModule
+    MatIconModule,
+    MatProgressSpinnerModule
   ],
   declarations: [FlipCoinPage]
 })

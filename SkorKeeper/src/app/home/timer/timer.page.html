@@ -9,14 +9,27 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <div>Enter time in seconds:</div>
-  <mat-form-field appearance="outline">
-    <mat-label>Time (in seconds)</mat-label>
-    <input matInput type="number" [ngModel]="setTime" (ngModelChange)="updateMaxTime($event)">
-  </mat-form-field>
-  <div>{{time}} seconds left</div>
-  <button mat-button color="primary" (click)="start()" [disabled]="started">Start</button>
-  <button mat-button color="secondary" (click)="stop()" [disabled]="!started">Stop</button>
-  <button mat-button color="accent" (click)="reset()">Reset</button>
+<ion-content [fullscreen]="true" class="wrapper">
+  <div class="time-left-wrapper">
+    <span class="time-left-text">{{displayTime}}</span>
+  </div>
+  <div class="time-inputs">
+    <mat-form-field appearance="outline" class="time-input">
+      <mat-label>Hours</mat-label>
+      <input matInput type="number" [(ngModel)]="hours" (ngModelChange)="getTimeFromInputs()" onfocus="this.select()">
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="time-input">
+      <mat-label>Minutes</mat-label>
+      <input matInput type="number" [(ngModel)]="minutes" (ngModelChange)="getTimeFromInputs()" onfocus="this.select()">
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="time-input">
+      <mat-label>Seconds</mat-label>
+      <input matInput type="number" [(ngModel)]="seconds" (ngModelChange)="getTimeFromInputs()" onfocus="this.select()">
+    </mat-form-field>
+  </div>
+  <div class="bottom-button-container">
+    <button mat-button class="bottom-button" color="primary" (click)="start()" [disabled]="started">Start</button>
+    <button mat-button class="bottom-button" color="secondary" (click)="stop()" [disabled]="!started">Stop</button>
+    <button mat-button class="bottom-button" color="accent" (click)="reset()">Reset</button>
+  </div>
 </ion-content>

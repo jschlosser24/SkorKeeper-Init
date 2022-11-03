@@ -8,6 +8,8 @@ import { SpinnerPageRoutingModule } from './spinner-routing.module';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
+import { MatListModule } from '@angular/material/list';
+import { AlertDialogPageModule } from 'src/app/commonPages/alertDialog/alertDialog.module';
 
 
 @NgModule({
@@ -18,7 +20,9 @@ import { MatIconModule } from '@angular/material/icon';
     SpinnerPageRoutingModule,
     MatButtonModule,
     MatInputModule,
-    MatIconModule
+    MatIconModule,
+    MatListModule,
+    AlertDialogPageModule
   ],
   declarations: [SpinnerPage]
 })

@@ -9,36 +9,43 @@ import { CommonService } from '../utils/common.service';
 })
 export class TimerPage implements OnInit {
 
-  setTime: number;
   time: number;
   interval: any;
   started: boolean;
+  hours = 0;
+  minutes = 1;
+  seconds = 0;
+  displayTime;
 
   constructor(public commonService: CommonService) {}
 
   ngOnInit(): void {
-    this.setTime = 60;
-    this.time = 60;
+    this.getTimeFromInputs();
     this.started = false;
   }
 
-  updateMaxTime = (updatedValue: number) => {
-    this.time = updatedValue;
-    this.setTime = updatedValue;
+  getTimeFromInputs = () => {
+    this.time = this.hours*60*60 + this.minutes*60 + this.seconds;
+    this.getDisplayTime();
+  };
+
+  getDisplayTime = () => {
+    this.displayTime = new Date(this.time * 1000).toISOString().slice(11, 19);
   };
 
   start = () => {
     this.started = true;
     if (this.started) {
       this.interval = setInterval(() => {
-        if(this.time > 0) {
+        if (this.time > 0) {
           this.time--;
+          this.getDisplayTime();
         } else {
           this.commonService.presentToast('Time is up!');
           this.stop();
-          this.time = this.setTime;
+          this.getTimeFromInputs();
         }
-      },1000);
+      }, 1000);
     }
   };
 
@@ -49,6 +56,6 @@ export class TimerPage implements OnInit {
 
   reset = () => {
     this.stop();
-    this.time = this.setTime;
+    this.getTimeFromInputs();
   };
 }

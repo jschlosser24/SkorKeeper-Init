@@ -9,7 +9,12 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <button mat-button color="primary" (click)="flipCoin()">Flip Coin</button>
-  <p *ngIf="result">Result is: {{result}}</p>
+<ion-content [fullscreen]="true" class="wrapper">
+  <div class="result-wrapper">
+    <mat-spinner class="result" *ngIf="loadingResult"></mat-spinner>
+    <span *ngIf="result" class="result">{{result}}</span>
+  </div>
+  <div class="bottom-button-container">
+    <button mat-button color="primary" class="bottom-button" [disabled]="loadingResult" (click)="flipCoin()">Flip Coin</button>
+  </div>
 </ion-content>

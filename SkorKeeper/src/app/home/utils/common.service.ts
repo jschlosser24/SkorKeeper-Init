@@ -17,4 +17,8 @@ export class CommonService {
     });
     toast.present();
   }
+
+  async delay(ms: number = 1000) {
+    return new Promise( resolve => setTimeout(resolve, ms) );
+}
 }

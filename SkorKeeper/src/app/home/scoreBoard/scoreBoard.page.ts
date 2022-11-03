@@ -116,7 +116,6 @@ export class ScoreBoardPage implements OnInit {
               i++;
             }
           }
-          this.saveData();
         } else {
           const oldPlayerIndex = this.players.indexOf(result.oldPlayerName);
           const oldPlayerIndexColumn = this.displayedColumns.indexOf(result.oldPlayerName);
@@ -130,8 +129,8 @@ export class ScoreBoardPage implements OnInit {
               i++;
             }
           }
-          this.saveData();
         }
+        this.saveData();
       }
     });
   };

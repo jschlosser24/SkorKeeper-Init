@@ -1,0 +1,12 @@
+<h1 mat-dialog-title>{{ alertText }}</h1>
+<div mat-dialog-content class="dialog-content">
+  <span class="alert-content">{{ alertContent }}</span>
+  <mat-list *ngIf="alertContentList.length> 0">
+    <mat-list-item *ngFor="let alertContentItem of alertContentList; let i = index">
+      {{ i+1 + '. ' + alertContentItem }}
+    </mat-list-item>
+  </mat-list>
+</div>
+<div mat-dialog-actions class="dialog-buttons">
+  <button mat-button color="primary" (click)="confirm()">Ok</button>
+</div>

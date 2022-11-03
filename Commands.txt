@@ -34,3 +34,13 @@ git commit -m "Commit Message"
 
 Push files to git branch
 git push origin <branch_name>
+
+
+Command Line
+
+cd ../.. && D: && cd jschl/Documents/Workspace/SkorKeeper/SkorKeeper
+cd ../.. && D: && cd jschl/Documents/Workspace/SkorKeeper/SkorKeeper && ionic serve --lab
+
+GIT Command Line
+
+cd ../../../D/jschl/Documents/Workspace/SkorKeeper/SkorKeeper

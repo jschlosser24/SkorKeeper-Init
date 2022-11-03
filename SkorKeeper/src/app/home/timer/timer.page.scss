@@ -1,0 +1,33 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+}
+
+.time-inputs {
+  flex: 15%;
+  padding-top: 5px;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
+.time-input {
+  flex: auto;
+  width: 33%;
+}
+
+.time-left-wrapper {
+  flex: 75%;
+  height: 75%;
+  text-align: center;
+}
+
+.time-left-text {
+  font-size: xxx-large;
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+}
