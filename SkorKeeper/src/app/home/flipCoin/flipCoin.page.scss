@@ -1,0 +1,20 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+}
+
+.result-wrapper {
+  flex: 90%;
+  height: 90%;
+  text-align: center;
+}
+
+.result {
+  font-size: xxx-large;
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+}

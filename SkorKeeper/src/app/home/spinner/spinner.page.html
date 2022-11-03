@@ -9,11 +9,27 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <mat-form-field appearance="outline">
-    <mat-label>Players (separated by enter)</mat-label>
-    <textarea matInput [(ngModel)]="playersTextArea" placeholder="Players (separated by enter)"></textarea>
-  </mat-form-field>
-  <button mat-button color="primary" (click)="spin()">Spin</button>
-  <p *ngIf="result">Result is: {{result}}</p>
+<ion-content [fullscreen]="true" class="wrapper">
+  <div class="player-list-wrapper">
+    <mat-selection-list [multiple]="false">
+      <mat-list-option *ngFor="let player of players" [value]="player" (click)="removePlayer(player)">
+        {{player}}
+      </mat-list-option>
+    </mat-selection-list>
+  </div>
+  <div class="player-input-wrapper">
+    <mat-form-field appearance="outline" class="player-input">
+      <mat-label>Player</mat-label>
+      <input matInput [(ngModel)]="player" placeholder="Player" #playerInput (keyup.enter)="add()"/>
+    </mat-form-field>
+    <button mat-raised-button color="primary" class="add-player-button" (click)="add()">Add Player</button>
+  </div>
+  <div class="bottom-button-container">
+    <button mat-button class="bottom-button" [disabled]="players.length === 0" color="primary" 
+      (click)="spin()">Spin</button>
+    <button mat-button class="bottom-button" [disabled]="players.length === 0" color="accent"
+      (click)="order()">Order</button>
+    <button mat-button class="bottom-button" [disabled]="players.length === 0" color="secondary" 
+      (click)="clear()">Clear</button>
+  </div>
 </ion-content>

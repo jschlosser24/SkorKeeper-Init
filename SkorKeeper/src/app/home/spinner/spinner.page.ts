@@ -1,4 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { AlertDialogPage } from 'src/app/commonPages/alertDialog/alertDialog.page';
 
 @Component({
   selector: 'app-spinner',
@@ -7,18 +9,57 @@ import { Component, OnInit } from '@angular/core';
 })
 export class SpinnerPage implements OnInit {
 
-  playersTextArea: string;
+  @ViewChild('playerInput')
+  playerInputElement: ElementRef;
+
+  player: string;
   players: string[] = [];
   result: string;
 
-  constructor() {}
+  constructor(public dialog: MatDialog) {}
 
   ngOnInit(): void {
   }
 
+  add = () => {
+    this.players.push(this.player);
+    this.player = null;
+    setTimeout(() => {
+      this.playerInputElement.nativeElement.focus();
+    }, 0);
+  };
+
+  removePlayer = (player: string) => {
+    const index = this.players.indexOf(player);
+    this.players.splice(index, 1);
+  };
+
   spin = () => {
-    this.players = this.playersTextArea.split(/\r?\n/);
     const value = Math.floor(Math.random() * this.players.length);
-    this.result = this.players[value];
+    this.dialog.open(AlertDialogPage, {
+      width: '90%',
+      height: 'auto',
+      data: {
+        message: 'Spinner result is: ',
+        contentString: this.players[value]
+      },
+    });
+  };
+
+  order = () => {
+    const shuffled = [...this.players];
+    shuffled.sort(() => Math.random() - 0.5);
+    this.dialog.open(AlertDialogPage, {
+      width: '90%',
+      height: 'auto',
+      data: {
+        message: 'Order result is: ',
+        contentList: shuffled
+      },
+    });
+  };
+
+  clear = () => {
+    this.players = [];
   };
 }

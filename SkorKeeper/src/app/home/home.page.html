@@ -7,17 +7,17 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <div>
-    <button mat-button color="primary" (click)="goToPage('/scoreBoard')">Score Board</button>
+  <div class="home-wrapper">
+    <button mat-raised-button color="primary" class="home-page-button" (click)="goToPage('/scoreBoard')">Score Board</button>
     <mat-accordion>
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           Tools
         </mat-expansion-panel-header>
-          <button mat-button color="primary" (click)="goToPage('/flipCoin')">Coin Flip</button>
+          <button mat-raised-button color="primary" class="expansion-button" (click)="goToPage('/flipCoin')">Coin Flip</button>
           <!-- <button mat-button color="primary" (click)="goToPage('/dice')">Dice</button> -->
-          <button mat-button color="primary" (click)="goToPage('/timer')">Timer</button>
-          <button mat-button color="primary" (click)="goToPage('/spinner')">Spinner</button>
+          <button mat-raised-button color="primary" class="expansion-button" (click)="goToPage('/timer')">Timer</button>
+          <button mat-raised-button color="primary" class="expansion-button" (click)="goToPage('/spinner')">Spinner</button>
       </mat-expansion-panel>
     </mat-accordion>
   </div>
