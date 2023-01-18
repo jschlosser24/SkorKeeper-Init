@@ -3,14 +3,13 @@ Ionic
 Start on browser
 ionic serve --lab
 
-Start on phone (Phone needs to be plugged in with usb debugging and developer mode on)
-ionic cordova run android --device
-
-To run for production
-ionic cordova run android --prod --release
-
-To build for production
-ionic cordova build android --prod --release
+Build apk for phone:
+Run in terminal - ionic capacitor build android
+This will bring up android studio
+Then click build > build bundles > apk
+This will create an apk file at android/app/build/outputs/apk/debug
+Then plug in phone and move the apk into internal storage
+Then on phone go to my files and click on the apk to install it
 
 Git
 

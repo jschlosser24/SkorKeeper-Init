@@ -3,11 +3,11 @@ import { MatDialog } from '@angular/material/dialog';
 import { AlertDialogPage } from 'src/app/commonPages/alertDialog/alertDialog.page';
 
 @Component({
-  selector: 'app-spinner',
-  templateUrl: 'spinner.page.html',
-  styleUrls: ['spinner.page.scss'],
+  selector: 'app-picker',
+  templateUrl: 'picker.page.html',
+  styleUrls: ['picker.page.scss'],
 })
-export class SpinnerPage implements OnInit {
+export class PickerPage implements OnInit {
 
   @ViewChild('playerInput')
   playerInputElement: ElementRef;
@@ -22,11 +22,13 @@ export class SpinnerPage implements OnInit {
   }
 
   add = () => {
-    this.players.push(this.player);
-    this.player = null;
-    setTimeout(() => {
-      this.playerInputElement.nativeElement.focus();
-    }, 0);
+    if (this.player) {
+      this.players.push(this.player);
+      this.player = null;
+      setTimeout(() => {
+        this.playerInputElement.nativeElement.focus();
+      }, 0);
+    }
   };
 
   removePlayer = (player: string) => {
@@ -34,13 +36,13 @@ export class SpinnerPage implements OnInit {
     this.players.splice(index, 1);
   };
 
-  spin = () => {
+  pick = () => {
     const value = Math.floor(Math.random() * this.players.length);
     this.dialog.open(AlertDialogPage, {
       width: '90%',
       height: 'auto',
       data: {
-        message: 'Spinner result is: ',
+        message: 'Picker result is: ',
         contentString: this.players[value]
       },
     });
