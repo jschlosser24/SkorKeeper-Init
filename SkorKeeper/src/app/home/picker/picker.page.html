@@ -4,7 +4,7 @@
       <ion-back-button default-href="/home"></ion-back-button>
     </ion-buttons>
     <ion-title>
-      Spinner
+      Picker
     </ion-title>
   </ion-toolbar>
 </ion-header>
@@ -22,11 +22,11 @@
       <mat-label>Player</mat-label>
       <input matInput [(ngModel)]="player" placeholder="Player" #playerInput (keyup.enter)="add()"/>
     </mat-form-field>
-    <button mat-raised-button color="primary" class="add-player-button" (click)="add()">Add Player</button>
+    <button mat-raised-button color="primary" class="add-player-button" (click)="add()" [disabled]="!player">Add Player</button>
   </div>
   <div class="bottom-button-container">
     <button mat-button class="bottom-button" [disabled]="players.length === 0" color="primary" 
-      (click)="spin()">Spin</button>
+      (click)="pick()">Pick</button>
     <button mat-button class="bottom-button" [disabled]="players.length === 0" color="accent"
       (click)="order()">Order</button>
     <button mat-button class="bottom-button" [disabled]="players.length === 0" color="secondary" 

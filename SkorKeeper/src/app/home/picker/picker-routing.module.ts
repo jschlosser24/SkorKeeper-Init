@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { SpinnerPage } from './spinner.page';
+import { PickerPage } from './picker.page';
 
 const routes: Routes = [
   {
     path: '',
-    component: SpinnerPage,
+    component: PickerPage,
   }
 ];
 
@@ -13,4 +13,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class SpinnerPageRoutingModule {}
+export class PickerPageRoutingModule {}

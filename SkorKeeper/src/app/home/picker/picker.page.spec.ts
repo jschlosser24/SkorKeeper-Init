@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 
-import { SpinnerPage } from './spinner.page';
+import { PickerPage } from './picker.page';
 
-describe('SpinnerPage', () => {
-  let component: SpinnerPage;
-  let fixture: ComponentFixture<SpinnerPage>;
+describe('PickerPage', () => {
+  let component: PickerPage;
+  let fixture: ComponentFixture<PickerPage>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ SpinnerPage ],
+      declarations: [ PickerPage ],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(SpinnerPage);
+    fixture = TestBed.createComponent(PickerPage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));
